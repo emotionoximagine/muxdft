@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tueen\Telegram\Types;
+
+use Tueen\Telegram\Attributes\Field;
+use Tueen\Telegram\Enums\RichBlockType;
+
+/**
+ * A divider, corresponding to the HTML tag <hr/>.
+ *
+ * @link https://core.telegram.org/bots/api#richblockdivider
+ */
+class RichBlockDivider extends RichBlock
+{
+    /**
+     * Type of the block, always "divider"
+     */
+    #[Field('type', required: true)]
+    private(set) RichBlockType|string|null $type = null;
+
+}

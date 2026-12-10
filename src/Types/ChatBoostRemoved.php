@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tueen\Telegram\Types;
+
+use Tueen\Telegram\Attributes\Field;
+
+/**
+ * This object represents a boost removed from a chat.
+ *
+ * @link https://core.telegram.org/bots/api#chatboostremoved
+ */
+class ChatBoostRemoved extends Type
+{
+    /**
+     * Chat which was boosted
+     */
+    #[Field('chat', required: true)]
+    private(set) ?Chat $chat = null;
+
+    /**
+     * Unique identifier of the boost
+     */
+    #[Field('boost_id', required: true)]
+    private(set) ?string $boostId = null;
+
+    /**
+     * Point in time (Unix timestamp) when the boost was removed
+     */
+    #[Field('remove_date', required: true)]
+    private(set) ?int $removeDate = null;
+
+    /**
+     * Source of the removed boost
+     */
+    #[Field('source', required: true)]
+    private(set) ?ChatBoostSource $source = null;
+
+}

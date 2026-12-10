@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tueen\Telegram\Types;
+
+use Tueen\Telegram\Attributes\Field;
+use Tueen\Telegram\Enums\BotCommandScopeType;
+
+/**
+ * Represents the scope of bot commands, covering all group and supergroup chat administrators.
+ *
+ * @link https://core.telegram.org/bots/api#botcommandscopeallchatadministrators
+ */
+class BotCommandScopeAllChatAdministrators extends BotCommandScope
+{
+    /**
+     * Scope type, must be all_chat_administrators
+     */
+    #[Field('type', required: true)]
+    private(set) BotCommandScopeType|string|null $type = null;
+
+}

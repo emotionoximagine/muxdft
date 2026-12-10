@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tueen\Telegram\Types;
+
+use Tueen\Telegram\Attributes\ArrayOf;
+use Tueen\Telegram\Attributes\Field;
+use Tueen\Telegram\Enums\InputMediaType;
+use Tueen\Telegram\Enums\ParseMode;
+
+/**
+ * Represents a voice message file to be sent.
+ *
+ * @link https://core.telegram.org/bots/api#inputmediavoicenote
+ */
+class InputMediaVoiceNote extends Type
+{
+    /**
+     * Type of the media, must be voice_note
+     */
+    #[Field('type', required: true)]
+    private(set) InputMediaType|string|null $type = null;
+
+    /**
+     * File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://<file_attach_name>" to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files: https://core.telegram.org/bots/api#sending-files
+     */
+    #[Field('media', required: true)]
+    private(set) ?string $media = null;
+
+    /**
+     * Optional. Caption of the voice message to be sent, 0-1024 characters after entities parsing
+     */
+    #[Field('caption', required: false)]
+    private(set) ?string $caption = null;
+
+    /**
+     * Optional. Mode for parsing entities in the voice message caption. See formatting options for more details.
+     */
+    #[Field('parse_mode', required: false)]
+    private(set) ParseMode|string|null $parseMode = null;
+
+    /**
+     * Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
+     * @var MessageEntity[]|null
+     */
+    #[Field('caption_entities', required: false)]
+    #[ArrayOf(MessageEntity::class)]
+    private(set) ?array $captionEntities = null;
+
+    /**
+     * Optional. Duration of the voice message in seconds
+     */
+    #[Field('duration', required: false)]
+    private(set) ?int $duration = null;
+
+}

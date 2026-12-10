@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tueen\Telegram\Types;
+
+use Tueen\Telegram\Attributes\Field;
+
+/**
+ * Represents the content of a contact message to be sent as the result of an inline query.
+ *
+ * @link https://core.telegram.org/bots/api#inputcontactmessagecontent
+ */
+class InputContactMessageContent extends InputMessageContent
+{
+    /**
+     * Contact's phone number
+     */
+    #[Field('phone_number', required: true)]
+    private(set) ?string $phoneNumber = null;
+
+    /**
+     * Contact's first name
+     */
+    #[Field('first_name', required: true)]
+    private(set) ?string $firstName = null;
+
+    /**
+     * Optional. Contact's last name
+     */
+    #[Field('last_name', required: false)]
+    private(set) ?string $lastName = null;
+
+    /**
+     * Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
+     */
+    #[Field('vcard', required: false)]
+    private(set) ?string $vcard = null;
+
+}

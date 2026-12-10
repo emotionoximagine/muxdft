@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tueen\Telegram\Types;
+
+use Tueen\Telegram\Attributes\Field;
+use Tueen\Telegram\Enums\RichTextType;
+
+/**
+ * An anchor.
+ *
+ * @link https://core.telegram.org/bots/api#richtextanchor
+ */
+class RichTextAnchor extends RichText
+{
+    /**
+     * Type of the rich text, always "anchor"
+     */
+    #[Field('type', required: true)]
+    private(set) RichTextType|string|null $type = null;
+
+    /**
+     * The name of the anchor
+     */
+    #[Field('name', required: true)]
+    private(set) ?string $name = null;
+
+}

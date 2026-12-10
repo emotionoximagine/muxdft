@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tueen\Telegram\Methods;
+
+use Tueen\Telegram\Attributes\ApiMethod;
+use Tueen\Telegram\Attributes\Field;
+use Tueen\Telegram\Attributes\ReturnType;
+use Tueen\Telegram\Types\Custom\BooleanResult;
+
+/**
+ * Use this method to remove a reaction from a message in a group or a supergroup chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
+ *
+ * @link https://core.telegram.org/bots/api#deletemessagereaction
+ */
+#[ApiMethod('deleteMessageReaction', 'POST')]
+#[ReturnType(BooleanResult::class, isArray: false)]
+class DeleteMessageReaction extends Method
+{
+    /**
+     * Unique identifier for the target chat or username of the target supergroup in the format @username
+     */
+    #[Field('chat_id', required: true)]
+    public int|string|null $chatId = null;
+
+    /**
+     * Identifier of the target message
+     */
+    #[Field('message_id', required: true)]
+    public ?int $messageId = null;
+
+    /**
+     * Identifier of the user whose reaction will be removed, if the reaction was added by a user
+     */
+    #[Field('user_id', required: false)]
+    public ?int $userId = null;
+
+    /**
+     * Identifier of the chat whose reaction will be removed, if the reaction was added by a chat
+     */
+    #[Field('actor_chat_id', required: false)]
+    public ?int $actorChatId = null;
+
+    public function __construct(
+        int|string|null $chatId = null,
+        ?int $messageId = null,
+        ?int $userId = null,
+        ?int $actorChatId = null,
+        mixed ...$extra
+    )
+    {
+        if ($chatId !== null) $this->chatId = $chatId;
+        if ($messageId !== null) $this->messageId = $messageId;
+        if ($userId !== null) $this->userId = $userId;
+        if ($actorChatId !== null) $this->actorChatId = $actorChatId;
+        if ($extra) $this->handleExtraParameters($extra);
+    }
+}
